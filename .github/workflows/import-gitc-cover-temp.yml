@@ -1,4 +1,4 @@
-name: Temporary import of exact Gold in the Cracks mockup
+name: Temporary import of current Gold in the Cracks cover artwork
 on:
   push:
     paths:
@@ -12,48 +12,39 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - name: Retrieve full-resolution PNG from approved user-uploaded Canva asset
-        env:
-          CANVA_THUMB_URL: "https://media.canva.com/v2/image-resize/format:PNG/height:200/quality:100/uri:ifs%3A%2F%2FM%2Fa53f16ca-d070-47f4-a3c2-33c10f5d6ffc/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAPCfepfMWmBTw0yixvbCstDSnDVVNT1uD9EJEP5AEmqa&exp=1795917489&osig=AAAAAAAAAAAAAAAAAAAAANjH2S7mrwbbk8LrasKM71KB0uEihRwa8jxw8GM6GR0n&signer=media-rpc&token=AAIAAU0AJGE1M2YxNmNhLWQwNzAtNDdmNC1hM2MyLTMzYzEwZjVkNmZmYwAAAAABoiUGI2jF1tEuDdHTATG5tRCzsr2auiFciJYjfU1qu4MsKIaSMg&x-canva-quality=thumbnail"
+      - name: Import current approved book cover artwork from official book site
         run: |
+          python3 -m pip install --user Pillow pillow-avif-plugin
           python3 - <<'PY'
-          import os, urllib.request, urllib.error, pathlib, sys
-          orig = os.environ['CANVA_THUMB_URL']
-          candidates = []
-          for n in (2048, 1600, 1200, 1024, 800):
-              u = orig.replace('height:200',f'height:{n}').replace('width:200',f'width:{n}')
-              candidates += [(f'resize {n} (same token)',u),(f'resize {n} (no thumbnail flag)',u.replace('&x-canva-quality=thumbnail',''))]
-          candidates.append(('signed 200px preview',orig))
-          found = False
-          for name,url in candidates:
-              try:
-                  req = urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-                  with urllib.request.urlopen(req,timeout=20) as res:
-                      data=res.read(16000000)
-                      typ=res.headers.get('content-type','')
-                      status=res.status
-                  if data[:8]!=b'\x89PNG\r\n\x1a\n':
-                      print(name,'HTTP',status,'not PNG',typ,'bytes',len(data))
-                      continue
-                  w=int.from_bytes(data[16:20],'big'); h=int.from_bytes(data[20:24],'big')
-                  print(name,'HTTP',status,'PNG',w,h,'bytes',len(data))
-                  if w>=800 and h>=800:
-                      dst=pathlib.Path('public/assets/img/gold-in-the-cracks-book-2026.png')
-                      dst.parent.mkdir(parents=True,exist_ok=True)
-                      dst.write_bytes(data)
-                      print('ASSET_IMPORTED_OK',str(dst),w,h)
-                      found=True
-                      break
-              except Exception as e:
-                  print(name, type(e).__name__, str(e)[:100])
-          if not found:
-              print('Cannot retrieve high-resolution source from signed Canva thumbnail link')
-              sys.exit(1)
+          import urllib.request, io, pathlib
+          from PIL import Image, ImageDraw, ImageFilter, ImageChops
+          import pillow_avif
+          src='https://goldinthecracksofficial.com/assets/gitc-hero-stack-2026.avif'
+          req=urllib.request.Request(src,headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              data=r.read(10000000)
+              print('Official cover download HTTP',r.status,'bytes',len(data))
+          im=Image.open(io.BytesIO(data)).convert('RGBA')
+          w,h=im.size
+          print('Official artwork dimensions',w,h)
+          if not(1200<=w<=2400 and 800<=h<=1800):
+              raise RuntimeError('Unexpected source asset size; stop rather than crop wrong cover.')
+          sx=w/1536; sy=h/1024
+          pts=[(round(x*sx),round(y*sy)) for x,y in [(294,22),(816,23),(817,780),(293,787)]]
+          mask=Image.new('L',im.size,0)
+          ImageDraw.Draw(mask).polygon(pts,fill=255)
+          mask=mask.filter(ImageFilter.GaussianBlur(max(.8,sx*1.1)))
+          im.putalpha(ImageChops.multiply(im.getchannel('A'),mask))
+          bounds=(round(265*sx),round(9*sy),round(845*sx),round(795*sy))
+          im=im.crop(bounds)
+          dest=pathlib.Path('public/assets/img/gold-in-the-cracks-book-2026.png')
+          im.save(dest,optimize=True)
+          print('COVER_IMPORT_SUCCESS',dest,im.size, dest.stat().st_size)
           PY
-      - name: Commit correct mockup file
+      - name: Commit current cover mockup
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/assets/img/gold-in-the-cracks-book-2026.png
-          git commit -m "Add updated Gold in the Cracks book cover mockup"
+          git commit -m "Add updated Gold in the Cracks book cover visual"
           git push origin HEAD:main
