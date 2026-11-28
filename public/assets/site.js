@@ -298,7 +298,7 @@
     const item=workPreviewMap[p.id]||{};
     const name=p.id==='physical-education-program' ? null : (item.image || (imageNames.has(p.visual) ? p.visual : null));
     if(name && (imageNames.has(name) || ['slow-coffee','tso','nnu'].includes(name))) {
-      const url=name==='book'?'/assets/img/book.svg':'/assets/img/'+name+'.webp';
+      const url=name==='book'?'/assets/img/gold-in-the-cracks-book-2026.png?v=20261128':'/assets/img/'+name+'.webp';
       return `<div class="case-preview-cover case-cover-${esc(name)}"><img src="${url}" alt="${esc(item.alt || p.title+' project preview')}" loading="lazy"><span class="case-preview-image-caption">${esc(item.caption || p.title)}</span></div>`;
     }
     return `<div class="case-preview-graphic"><span>PROJECT ${esc(p.number)} / ${esc(p.category.toUpperCase())}</span><strong>${esc(p.outcome)}</strong><p>${esc(p.outcomeLabel)}</p><span class="case-preview-graphic-line" aria-hidden="true"></span></div>`;
