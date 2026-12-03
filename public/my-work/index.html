@@ -22,8 +22,10 @@
 <meta name="twitter:description" content="Explore Peter Verdin’s 16 public project previews and professional experience by project or role. Detailed case studies and samples are available with access.">
 <meta name="twitter:image" content="https://peterverdin.com/assets/img/peter-verdin-portrait.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=20261029-editorial33">
+<link rel="stylesheet" href="/assets/book-feature.css?v=20261203-1">
 <script src="/assets/projects.js?v=20261029-kiviportfolio1" defer></script>
-<script src="/assets/site.js?v=20261029-direct-case-route51" defer></script>
+<script src="/assets/site.js?v=20261203-book-feature1" defer></script>
+<script src="/assets/book-feature.js?v=20261203-1" defer></script>
 <script src="/assets/story.js" defer></script>
 <script src="/assets/story-init.js" defer></script>
 <script src="/assets/career.js?v=20261029-scroll28" defer></script>
@@ -164,6 +166,36 @@
         <button class="btn" type="submit">Request access <span aria-hidden="true">↗</span></button>
         <p aria-live="polite" class="form-status" role="status"></p>
       </form>
+    </div>
+  </div>
+</dialog>
+<dialog id="gitc-preorder-dialog" class="gitc-preorder-dialog" tabindex="-1" aria-labelledby="gitc-announcement-title" aria-describedby="gitc-announcement-description">
+  <button type="button" class="gitc-dialog-close" aria-label="Close book announcement" data-book-dismiss>&times;</button>
+  <div class="gitc-dialog-layout">
+    <div class="gitc-dialog-art">
+      <img src="/assets/img/gitc-approved-front-cover.webp" width="2048" height="2048" alt="Gold in the Cracks, a Delft-blue and gold hardcover by Dr. Peter Verdin" decoding="async">
+    </div>
+    <div class="gitc-dialog-content">
+      <div class="gitc-dialog-heading">
+        <p class="gitc-dialog-kicker">The release date is set</p>
+        <h2 id="gitc-announcement-title">Gold in the Cracks</h2>
+        <p class="gitc-dialog-date">February 16, 2027</p>
+      </div>
+      <p id="gitc-announcement-description" class="gitc-dialog-intro"><em>Gold in the Cracks</em> is almost here. Preorders aren't live yet, but they're close. Join the free preorder notification list, and I'll email you when preorders open. You'll also receive the foreword by Sonny Von Cleveland.</p>
+      <form id="gitc-preorder-form" class="gitc-preorder-form" method="post" action="/api/preorder">
+        <label class="sr-only" for="gitc-preorder-email">Email address for preorder updates</label>
+        <input type="email" id="gitc-preorder-email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Your email address" required>
+        <div class="gitc-preorder-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
+        <input type="hidden" name="startedAt" value="">
+        <button id="gitc-preorder-submit" class="gitc-preorder-submit" type="submit">Join the preorder list &amp; read the foreword ↗</button>
+        <p class="gitc-preorder-fine">One email when preorders open. Nothing in between. <a href="https://goldinthecracksofficial.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>.</p>
+        <p id="gitc-preorder-status" class="gitc-preorder-status" role="status" aria-live="polite"></p>
+      </form>
+      <div id="gitc-preorder-success" class="gitc-preorder-success" hidden>
+        <h3>You're on the list.</h3>
+        <p>The foreword is opening in a new tab. You can also open it here:</p>
+        <a href="https://goldinthecracksofficial.com/downloads/sonny-von-cleveland-foreword.pdf" target="_blank" rel="noopener noreferrer">Read the foreword ↗</a>
+      </div>
     </div>
   </div>
 </dialog>

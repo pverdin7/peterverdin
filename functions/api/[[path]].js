@@ -193,6 +193,38 @@ export async function onRequest(context){
       const status=accessStatus(env);
       return json({ready:status.passwordReady,passwordReady:status.passwordReady,requestsReady:status.requestsReady,ownerReady:status.ownerReady,passwordEnabled:status.passwordEnabled,viewerVersion:'3.6',turnstileSiteKey:env.TURNSTILE_SITE_KEY||null,missing:status.missing});
     }
+    // Public preorder signup. Personal data travels from this same-origin form
+    // through our Worker to the book site's existing EmailOctopus-backed endpoint.
+    // It does not grant portfolio access, duplicate subscribers, or expose API keys.
+    if(path==='preorder'){
+      if(req.method!=='POST')throw new HttpError(405,'Method not allowed.');
+      checkOrigin(req);
+      if(!env.DB?.prepare||typeof env.RATE_LIMIT_SALT!=='string'||env.RATE_LIMIT_SALT.length<32)
+        throw new HttpError(503,'The preorder signup is temporarily unavailable. Please use the book website.');
+      const data=await readJSON(req);
+      const mail=email(data.email);
+      const startedAt=Number(data.startedAt),elapsed=Date.now()-startedAt;
+      if(typeof data.website==='string'&&data.website.trim())
+        throw new HttpError(400,'The preorder signup could not be verified. Please try again.');
+      if(!Number.isSafeInteger(startedAt)||elapsed<1200||elapsed<0)
+        throw new HttpError(400,'Please try submitting the form again in a moment.');
+      await limit(env,'book-preorder-ip',req.headers.get('CF-Connecting-IP')||'unknown',12,3600);
+      try {
+        const upstream=await fetch('https://goldinthecracksofficial.com/api/subscribe',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({email:mail,website:'',startedAt}),
+          signal:AbortSignal.timeout(16000)
+        });
+        const result=await upstream.json().catch(()=>null);
+        if(!upstream.ok||!result||typeof result.message!=='string')
+          throw new HttpError(502,'The preorder list did not confirm the signup. Please try again or use the book website.');
+        return json({ok:true,message:'You are on the preorder list. Your foreword is ready.'});
+      }catch(err){
+        if(err instanceof HttpError)throw err;
+        throw new HttpError(502,'The preorder list is temporarily unreachable. Please try again.');
+      }
+    }
     const requirement=path==='password-login'?'password':path==='admin/login'?'owner':(path==='request-access'||path==='login')?'requests':'storage';
     ensureReady(env,requirement);
     const isGet=req.method==='GET'||req.method==='HEAD';

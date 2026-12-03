@@ -14,7 +14,7 @@ class D1 {
 }
 function fixture(){
  const db=new D1(),sent=[],objects=new Map(),metadata=new Map();
- const network={emailStatus:200,challengeHostname:'example.com',challengeAction:null};
+ const network={emailStatus:200,challengeHostname:'example.com',challengeAction:null,preorderStatus:200,preorderCalls:[]};
  objects.set('case-studies.json',JSON.stringify([{id:'test',challenge:'PRIVATE SENTINEL',assets:[{key:'sample.pdf',available:true}]}]));objects.set('files/sample.pdf','%PDF-TEST');
  const env={DB:db,PRIVATE_ASSETS:{async get(key,opts){if(!objects.has(key))return null;const value=objects.get(key);const b=new TextEncoder().encode(value);const range=opts?.range;let body=b,r;if(range){const off=range.offset??(b.length-range.suffix),len=range.length??range.suffix;r={offset:off,length:len};body=b.slice(off,off+len);}return {json:async()=>JSON.parse(value),body,size:b.length,range:r};},async list({prefix='',limit=1000}={}){const keys=[...objects.keys()].filter(key=>key.startsWith(prefix)).slice(0,limit);return {objects:keys.map(key=>({key})),truncated:false};},async head(key){if(!objects.has(key))return null;return {size:new TextEncoder().encode(objects.get(key)).length,writeHttpMetadata(headers){for(const [name,value] of Object.entries(metadata.get(key)||{}))headers.set(name,value);}};}},RESEND_API_KEY:'unit-test-not-a-real-key',EMAIL_FROM:'Test <access@example.com>',ADMIN_EMAIL:'owner@example.com',OWNER_PASSWORD:'owner-secret-with-more-than-twenty-characters',PORTFOLIO_PASSWORD:'visitor-secret-only-for-tests',SITE_ORIGIN:'https://example.com',TURNSTILE_SITE_KEY:'unit-test-key',TURNSTILE_SECRET_KEY:'unit-test-secret',RATE_LIMIT_SALT:'unit-test-long-salt-for-hashing-ip-identifiers'};
  const oldFetch=globalThis.fetch;
@@ -22,6 +22,7 @@ function fixture(){
   const body=JSON.parse(opts.body);
   if(String(url).includes('siteverify'))return Response.json({success:body.response.startsWith('valid-'),hostname:network.challengeHostname,action:network.challengeAction??body.response.replace('valid-','')});
   if(String(url).includes('api.resend.com')){sent.push(body);return Response.json(network.emailStatus===200?{id:crypto.randomUUID()}:{error:'Test delivery failure'},{status:network.emailStatus});}
+  if(String(url)==='https://goldinthecracksofficial.com/api/subscribe'){network.preorderCalls.push({body,headers:opts.headers});return Response.json({message:network.preorderStatus===200?'You’re in.':'Unavailable'},{status:network.preorderStatus});}
   throw new Error('Unexpected external request');
  };
  async function call(path,data,{cookie,origin='https://example.com',method,ip='192.0.2.1',headers={}}={}){
@@ -324,4 +325,58 @@ test('PowerPoint viewer release includes Worker route and page-image viewer',()=
  assert.match(source,/previewInfo\(env,key\)/);
  assert.match(worker,/onRequest/);
  assert.match(viewerHTML,/sample\.js\?v=20261029-email50/);
+});
+
+test('public preorder form forwards to the existing book list without portfolio authorization',async()=>{
+ const f=fixture();try{
+  const startedAt=Date.now()-5000;
+  const r=await f.call('preorder',{email:'Reader@Example.com',startedAt,website:''});
+  assert.equal(r.status,200);
+  assert.equal((await r.json()).ok,true);
+  assert.equal(f.network.preorderCalls.length,1);
+  assert.equal(f.network.preorderCalls[0].body.email,'reader@example.com');
+  assert.equal(f.network.preorderCalls[0].body.startedAt,startedAt);
+  assert.equal(f.network.preorderCalls[0].body.website,'');
+  const badOrigin=await f.call('preorder',{email:'reader@example.com',startedAt,website:''},{origin:'https://attacker.example'});
+  assert.equal(badOrigin.status,403);
+  assert.equal(f.network.preorderCalls.length,1);
+ }finally{f.close();}
+});
+
+test('preorder signup never claims success on bot traps, invalid data, or provider failures',async()=>{
+ const f=fixture();try{
+  const good={email:'reader@example.com',startedAt:Date.now()-5000,website:''};
+  assert.equal((await f.call('preorder',{...good,email:'not-an-email'})).status,400);
+  assert.equal((await f.call('preorder',{...good,website:'bot-trap'})).status,400);
+  assert.equal((await f.call('preorder',{...good,startedAt:Date.now()})).status,400);
+  assert.equal(f.network.preorderCalls.length,0);
+  f.network.preorderStatus=503;
+  const failure=await f.call('preorder',good);
+  assert.equal(failure.status,502);
+  assert.equal(f.network.preorderCalls.length,1);
+ }finally{f.close();}
+});
+
+test('featured book appears through an isolated public card and mobile signup, without changing private case routes',()=>{
+ const home=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+ const work=fs.readFileSync(new URL('../public/my-work/index.html',import.meta.url),'utf8');
+ const site=fs.readFileSync(new URL('../public/assets/site.js',import.meta.url),'utf8');
+ const bookScript=fs.readFileSync(new URL('../public/assets/book-feature.js',import.meta.url),'utf8');
+ const featureCss=fs.readFileSync(new URL('../public/assets/book-feature.css',import.meta.url),'utf8');
+ const cover=fs.readFileSync(new URL('../public/assets/img/gitc-approved-front-cover.webp',import.meta.url));
+ assert.equal(cover.subarray(0,4).toString(),'RIFF');
+ for(const html of [home,work]){
+  assert.match(html,/id="gitc-preorder-dialog"/);
+  assert.match(html,/action="\/api\/preorder"/);
+  assert.match(html,/book-feature\.js\?v=20261203-1/);
+  assert.match(html,/book-feature\.css\?v=20261203-1/);
+ }
+ assert.match(site,/function featuredBookCard\(p\)/);
+ assert.match(site,/if \(p\.id === 'author-brand'\) return featuredBookCard\(p\)/);
+ assert.match(site,/!directCaseId/);
+ assert.match(bookScript,/FOREWORD_URL = 'https:\/\/goldinthecracksofficial\.com\/downloads\/sonny-von-cleveland-foreword\.pdf'/);
+ assert.match(bookScript,/window\.open\('about:blank', '_blank'\)/);
+ assert.match(bookScript,/result\.ok !== true/);
+ assert.match(featureCss,/@media\(max-width:620px\)/);
+ assert.match(featureCss,/\.gitc-preorder-form\[hidden\]\{display:none\}/);
 });

@@ -126,14 +126,34 @@
     return `<div class="work-card-visual work-visual-${esc(p.visual)}"><div class="work-front"><svg class="work-deco" data-watermark="editorial" viewBox="0 0 480 320" fill="none" aria-hidden="true" focusable="false">${Number(p.number)%2 ? '<path class="work-gesture" d="M320 90C345 36 366 49 370 81C372 110 402 120 415 83C425 53 449 42 488 78" />' : '<path class="work-blob" d="M385 21C413 8 436 23 450 42C481 42 505 72 484 104C500 129 470 158 438 153C416 168 379 153 374 127C345 115 346 85 369 69C364 47 369 32 385 21Z" />'}</svg><div class="work-front-top"><span>${esc(p.category.toUpperCase())}</span><span>${esc(p.number)} /</span></div><div class="work-stat-block">${kicker}<strong class="work-front-stat">${esc(p.outcome)}</strong><span class="work-front-label">${esc(workFrontLabel(p))}</span></div><div class="work-front-bottom"><span class="work-hint-desktop">HOVER TO PREVIEW</span><span class="work-hint-touch">A CLOSER LOOK BELOW</span><span aria-hidden="true">↗</span></div></div>${workPeekContent(p)}</div>`;
   }
 
+  function featuredBookCard(p) {
+    return `<article class="gitc-featured-project" id="preview-${esc(p.id)}" aria-labelledby="gitc-feature-title">
+      <div class="gitc-featured-media"><img src="/assets/img/gitc-approved-front-cover.webp" alt="Gold in the Cracks hardcover with Delft-blue flowers and gold kintsugi seams" width="2048" height="2048" loading="lazy" decoding="async"></div>
+      <div class="gitc-featured-content">
+        <p class="gitc-featured-overline">FEATURED PROJECT · THE BOOK / THE PLATFORM / THE PUBLISHER</p>
+        <h3 id="gitc-feature-title">Gold in the Cracks</h3>
+        <p class="gitc-featured-date">Coming February 16, 2027</p>
+        <p class="gitc-featured-subtitle">A memoir of silence, performance, and repair.</p>
+        <p class="gitc-featured-summary">A book, an author platform, and a publishing identity developed together. Explore the project, join the free preorder notification list, and read the foreword by Sonny Von Cleveland.</p>
+        <div class="gitc-featured-actions">
+          <button type="button" class="gitc-featured-open" data-project="${esc(p.id)}">Explore the book &amp; join the preorder list ↗</button>
+          <a class="gitc-featured-link" href="https://goldinthecracksofficial.com/" target="_blank" rel="noopener noreferrer">Visit the book website ↗</a>
+          <a class="gitc-featured-link" href="/my-work/?case=author-brand">Full project case study (access code) ↗</a>
+        </div>
+        <p class="gitc-featured-note">The project and preorder announcement are public. Other case studies remain access-controlled.</p>
+      </div>
+    </article>`;
+  }
   function card(p) {
+    if (p.id === 'author-brand') return featuredBookCard(p);
     const stat = (p.id === 'webinar-delivery' ? 'Up to ' : '') + p.outcome + ' ' + workFrontLabel(p);
     return `<article class="project-card work-project-card" id="preview-${esc(p.id)}"><header class="work-card-heading"><span class="work-card-number">PROJECT ${esc(p.number)} / ${esc(p.category.toUpperCase())}</span><h3><button type="button" data-project="${esc(p.id)}">${esc(p.title)}</button></h3></header><div class="work-visual-wrap"><button type="button" class="visual-button work-visual-trigger" data-project="${esc(p.id)}" aria-label="Open ${esc(p.title)}. ${esc(stat)}.">${cardVisual(p)}</button><button type="button" class="work-preview-toggle" data-preview-toggle="${esc(p.id)}" aria-controls="work-peek-${esc(p.id)}" aria-expanded="false">Preview image <span aria-hidden="true">↓</span></button></div><div class="project-body"><p>${esc(p.summary)}</p><div class="chips" aria-label="Skills">${chips(p,4)}</div>${workRoleContext(p)}<div class="card-action"><button type="button" data-project="${esc(p.id)}">OPEN CASE STUDY <span aria-hidden="true">↗</span></button><span class="lock-label"><span class="lock-icon" aria-hidden="true"></span>${authenticated?'Access granted':'Access code if needed'}</span></div></div></article>`;
   }
 
   function renderProjects() {
     const grid=$('#all-projects'); if(!grid) return;
-    const visible=projects.filter(p=>selectedCategories.size===0||selectedCategories.has(p.category));
+    const visible=projects.filter(p=>selectedCategories.size===0||selectedCategories.has(p.category))
+      .sort((a,b)=>Number(b.id==='author-brand')-Number(a.id==='author-brand'));
     grid.innerHTML=visible.length
       ? visible.map(card).join('')
       : '<div class="no-results" role="status"><strong>No matching projects.</strong><p>Try another category or clear the filters.</p><button type="button" class="filter-reset-btn" data-filter-reset>Show all projects ↗︎</button></div>';
@@ -170,6 +190,13 @@
   async function projectDialog(id) {
     const p=projects.find(x=>x.id===id);if(!p)return;
     activeProject=id;
+    // The public book feature opens the preorder invitation; direct case-study
+    // links (?case=author-brand) retain the existing access-code requirement.
+    if(id==='author-brand'&&!directCaseId){
+      if(window.PVBook?.open)window.PVBook.open();
+      else location.assign('https://goldinthecracksofficial.com/');
+      return;
+    }
     if(!authenticated){await openAccess('login');return;}
     if(!$('#private-content')){navigate('/my-work/#case-'+encodeURIComponent(id));return;}
     if(!privateCases.length)await loadPrivate();
