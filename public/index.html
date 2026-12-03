@@ -23,10 +23,11 @@
 <meta name="twitter:image" content="https://peterverdin.com/assets/img/peter-verdin-portrait.jpg">
 <meta name="msvalidate.01" content="F80049618EAA1080FEC203257AE416B8" />
 <link rel="stylesheet" href="/assets/site.css?v=20261122-home-intro">
-<link rel="stylesheet" href="/assets/book-feature.css?v=20261203-1">
-<script src="/assets/projects.js?v=20261029-kiviportfolio1" defer></script>
-<script src="/assets/site.js?v=20261203-book-feature1" defer></script>
-<script src="/assets/book-feature.js?v=20261203-1" defer></script>
+<link rel="stylesheet" href="/assets/book-feature.css?v=20261203-reconciled1">
+<script src="/assets/projects.js?v=20261203-reconciled1" defer></script>
+<script src="/assets/site.js?v=20261203-reconciled1" defer></script>
+<link rel="stylesheet" href="/assets/book-release.css?v=20261203-reconciled1">
+<script src="/assets/book-release.js?v=20261203-reconciled1" defer></script>
 <script src="/assets/story.js" defer></script>
 <script src="/assets/story-init.js" defer></script>
 <script src="/assets/career.js?v=20261029-scroll28" defer></script>
@@ -330,9 +331,45 @@
           <p class="story-hero-intro">I’m <strong>Peter Verdin, PhD.</strong> My work spans marketing strategy, brand development, and learning design—shaped by a background in human performance and education.</p>
           
         </div>
-        <div class="story-hero-art story-personal-intro" aria-label="Peter Verdin and selected work"><figure class="story-portrait story-portrait-blended"><img src="/assets/img/peter-verdin-portrait.jpg" alt="Dr. Peter Verdin" width="1536" height="2047" decoding="async" fetchpriority="high"></figure><div class="hero-work-strip" aria-label="A few examples of my work"><button type="button" class="hero-work-sample" data-project="strategy-client-solutions" aria-label="Explore client strategy work"><img src="/assets/img/slow-coffee.webp" alt="" width="344" height="193"><span>Client strategy</span><span aria-hidden="true">↗︎</span></button><button type="button" class="hero-work-sample" data-project="curriculum-design" aria-label="Explore the Athlos curriculum"><img src="/assets/img/curriculum.webp" alt="" width="676" height="469"><span>Curriculum</span><span aria-hidden="true">↗︎</span></button><button type="button" class="hero-work-sample" data-project="author-brand" aria-label="Explore the book and publishing brand"><img src="/assets/img/gold-in-the-cracks-book-2026.png?v=20261128" alt="" width="580" height="786"><span>Book &amp; brand</span><span aria-hidden="true">↗︎</span></button></div></div>
+        <div class="story-hero-art story-personal-intro" aria-label="Peter Verdin and selected work"><figure class="story-portrait story-portrait-blended"><img src="/assets/img/peter-verdin-portrait.jpg" alt="Dr. Peter Verdin" width="1536" height="2047" decoding="async" fetchpriority="high"></figure><div class="hero-work-strip" aria-label="A few examples of my work"><button type="button" class="hero-work-sample" data-project="strategy-client-solutions" aria-label="Explore client strategy work"><img src="/assets/img/slow-coffee.webp" alt="" width="344" height="193"><span>Client strategy</span><span aria-hidden="true">↗︎</span></button><button type="button" class="hero-work-sample" data-project="curriculum-design" aria-label="Explore the Athlos curriculum"><img src="/assets/img/curriculum.webp" alt="" width="676" height="469"><span>Curriculum</span><span aria-hidden="true">↗︎</span></button><button type="button" class="hero-work-sample" data-project="author-brand" aria-label="Explore the book and publishing brand"><img src="/assets/img/gitc-approved-front-cropped.webp" alt="" width="580" height="786"><span>Book &amp; brand</span><span aria-hidden="true">↗︎</span></button></div></div>
       </div>
       <div class="story-hero-bottom"><span>A CAREER ACROSS DISCIPLINES.<br>A CONSISTENT WAY OF THINKING.</span><a href="#story-thread" aria-label="Continue to the connecting thread"><span aria-hidden="true">↓</span> KEEP GOING</a></div>
+    </div>
+  </section>
+
+  <section class="pv-home-book story-wrap" id="featured-book" aria-labelledby="pv-home-book-title">
+    <div class="pv-home-book-art">
+      <img src="/assets/img/gitc-approved-front-cropped.webp" alt="Gold in the Cracks, the approved Delft-blue hardcover with gold seams" width="1282" height="1837" loading="eager" decoding="async">
+    </div>
+    <div class="pv-home-book-copy">
+      <p class="pv-home-book-kicker">FEATURED PROJECT · PROJECT 01 · INDEPENDENT PUBLISHING</p>
+      <h2 id="pv-home-book-title">Gold in the Cracks</h2>
+      <p class="pv-home-book-deck">I wrote a memoir. Then I built the publishing company to bring it into the world.</p>
+      <p class="pv-home-book-date">Releasing February 16, 2027</p>
+      <p class="pv-home-book-description">From manuscript to print production and launch, this project connects creative, strategic, technical, and educational work in one cohesive publishing ecosystem. The book is the first title; the infrastructure is built to extend beyond it.</p>
+      <form class="pv-home-book-form" id="pv-home-book-form" data-pv-book-signup action="/api/preorder" method="post">
+        <label for="pv-home-book-email">Get notified when preorders open</label>
+        <input id="pv-home-book-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Your email address" required aria-describedby="pv-home-book-fine pv-home-book-status">
+        <div class="pv-home-book-hp" aria-hidden="true"><label>Leave this field blank<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <input name="startedAt" type="hidden" value="">
+        <button type="submit">Join the preorder list &amp; read the foreword ↗</button>
+        <p class="pv-home-book-fine" id="pv-home-book-fine">One email when preorders open. Nothing in between. <a href="https://goldinthecracksofficial.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>.</p>
+        <p class="pv-home-book-status" id="pv-home-book-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="pv-home-book-success" id="pv-home-book-success" hidden tabindex="-1" role="status" aria-live="polite">
+        <h3>You're on the list.</h3>
+        <p>I'll email you when preorders open. The foreword by Sonny Von Cleveland is opening in a new tab.</p>
+        <a href="https://goldinthecracksofficial.com/downloads/sonny-von-cleveland-foreword.pdf" target="_blank" rel="noopener noreferrer">Read the foreword ↗</a>
+      </div>
+      <div class="pv-home-book-links">
+        <a href="https://goldinthecracksofficial.com/" target="_blank" rel="noopener noreferrer">Visit the book website ↗</a>
+        <a href="/my-work/#experience-projects">Explore Project 01 ↗</a>
+        <a href="https://exitdoorpress.com/" target="_blank" rel="noopener noreferrer">Exit Door Press ↗</a>
+      </div>
+      <details class="pv-home-book-more">
+        <summary>Eight disciplines behind the project +</summary>
+        <p>Writing and editorial; art direction and graphic design; book design and production; independent publishing; web development and UX; marketing and communications; instructional design; and product and project management. Explore the full project for details.</p>
+      </details>
     </div>
   </section>
 
@@ -353,7 +390,7 @@
         <div class="story-stage-frames">
           <figure class="story-frame story-frame-strategy is-current" data-story-frame="strategy"><div class="story-stage-deco"><svg class="story-stage-sculpture" data-watermark="editorial" viewBox="0 0 480 480" aria-hidden="true" focusable="false"><path d="M270 112C314 55 365 103 349 148C329 208 422 230 437 171C443 132 477 126 504 142" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/></svg></div><div class="story-stage-sheet story-strategy-sheet"><span>MARKET INTELLIGENCE</span><img src="/assets/img/slow-coffee.webp" alt="" width="344" height="193" loading="lazy"><small>SLOW BY SLOW / CLIENT STRATEGY</small></div><div class="story-stage-inset"><img src="/assets/img/nnu.webp" alt="" loading="lazy"><span>NORTHWEST NAZARENE UNIVERSITY</span></div><figcaption><span>INSIGHT, GIVEN A DIRECTION.</span><span>01</span></figcaption></figure>
           <figure class="story-frame story-frame-curriculum" data-story-frame="curriculum"><div class="story-stage-deco"><svg class="story-stage-sculpture" data-watermark="editorial" viewBox="0 0 480 480" aria-hidden="true" focusable="false"><path d="M310 128C346 89 394 107 420 119C473 109 503 155 470 196C491 246 440 286 387 270C349 301 288 274 296 228C270 195 285 146 310 128Z" fill="currentColor"/></svg></div><div class="story-stage-sheet story-curriculum-sheet"><span>A LEARNING MODEL, MADE TANGIBLE.</span><img src="/assets/img/curriculum.webp" alt="" width="676" height="469" loading="lazy"><small>ATHLOS / CURRICULUM &amp; VISUAL DESIGN</small></div><div class="story-stage-number"><strong>750<span>+</span></strong><small>LESSONS IN THE CURRICULUM</small></div><figcaption><span>DESIGNED TO LEAVE THE PAGE.</span><span>02</span></figcaption></figure>
-          <figure class="story-frame story-frame-brand" data-story-frame="brand"><div class="story-stage-deco"><svg class="story-stage-sculpture" data-watermark="editorial" viewBox="0 0 480 480" aria-hidden="true" focusable="false"><path d="M270 209C297 240 326 188 347 167C372 140 396 156 388 194C377 252 426 256 459 206C484 168 490 189 505 192" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/></svg></div><span class="story-brand-ring"></span><img class="story-stage-book" src="/assets/img/gold-in-the-cracks-book-2026.png?v=20261128" alt="" loading="lazy" width="580" height="786"><div class="story-platform-words"><span>THE BOOK</span><span>THE IDENTITY</span><span>THE WEBSITE</span><span>THE CONVERSATION</span></div><figcaption><span>ONE STORY, CARRIED THROUGH.</span><span>03</span></figcaption></figure>
+          <figure class="story-frame story-frame-brand" data-story-frame="brand"><div class="story-stage-deco"><svg class="story-stage-sculpture" data-watermark="editorial" viewBox="0 0 480 480" aria-hidden="true" focusable="false"><path d="M270 209C297 240 326 188 347 167C372 140 396 156 388 194C377 252 426 256 459 206C484 168 490 189 505 192" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/></svg></div><span class="story-brand-ring"></span><img class="story-stage-book" src="/assets/img/gitc-approved-front-cropped.webp" alt="" loading="lazy" width="580" height="786"><div class="story-platform-words"><span>THE BOOK</span><span>THE IDENTITY</span><span>THE WEBSITE</span><span>THE CONVERSATION</span></div><figcaption><span>ONE STORY, CARRIED THROUGH.</span><span>03</span></figcaption></figure>
         </div>
         <div class="story-stage-bottom"><span class="is-current" data-story-segment="strategy"></span><span data-story-segment="curriculum"></span><span data-story-segment="brand"></span><small>SCROLL TO FOLLOW THE THREAD ↓</small></div>
       </div>
@@ -385,7 +422,7 @@
         <article class="story-chapter" id="story-brand" data-story-chapter="brand" aria-labelledby="story-brand-title">
           <p class="story-eyebrow"><span>03</span> SHAPE THE POSSIBILITY</p><h2 id="story-brand-title">See the whole.<br><em>Connect the parts.</em></h2>
           <p class="story-chapter-lede">A book opened the door to a broader publishing vision.</p>
-          <figure class="story-mobile-art story-mobile-book"><img src="/assets/img/gold-in-the-cracks-book-2026.png?v=20261128" alt="Gold in the Cracks book rendering" loading="lazy" width="580" height="786"><figcaption>GOLD IN THE CRACKS / AUTHOR PLATFORM</figcaption></figure>
+          <figure class="story-mobile-art story-mobile-book"><img src="/assets/img/gitc-approved-front-cropped.webp" alt="Gold in the Cracks book rendering" loading="lazy" width="580" height="786"><figcaption>GOLD IN THE CRACKS / AUTHOR PLATFORM</figcaption></figure>
           <div class="story-turn"><span>THE CHALLENGE</span><p>Develop a cohesive author platform and a publishing brand that feels connected to the book while standing on its own.</p></div>
           <div class="story-turn"><span>MY CONTRIBUTION</span><p>Alongside the book, I developed the visual identity, website creative, graphics, and supporting materials. Exit Door Press extends that thinking into a distinct publishing name and logo.</p></div>
           <div class="story-brand-thread" aria-label="Connected parts of the author platform"><span>THE BOOK</span><i aria-hidden="true">→</i><span>THE BRAND</span><i aria-hidden="true">→</i><span>THE CONVERSATION</span></div>
@@ -399,7 +436,7 @@
   <div class="publishing-comparison" aria-label="The book and the publishing brand">
     <div class="publishing-identity publishing-identity-book">
       <p class="publishing-role">THE BOOK</p>
-      <div class="publishing-art publishing-art-book"><img src="/assets/img/gold-in-the-cracks-book-2026.png?v=20261128" alt="Gold in the Cracks book cover and rendering" loading="lazy" decoding="async" width="580" height="786"></div>
+      <div class="publishing-art publishing-art-book"><img src="/assets/img/gitc-approved-front-cropped.webp" alt="Gold in the Cracks book cover and rendering" loading="lazy" decoding="async" width="580" height="786"></div>
       <h4 class="publishing-name"><i>Gold in the Cracks</i></h4>
       <p class="publishing-description">A distinct story, with a visual identity built around it.</p>
     </div>
@@ -496,36 +533,6 @@
         <button class="btn" type="submit">Request access <span aria-hidden="true">↗︎</span></button>
         <p aria-live="polite" class="form-status" role="status"></p>
       </form>
-    </div>
-  </div>
-</dialog>
-<dialog id="gitc-preorder-dialog" class="gitc-preorder-dialog" tabindex="-1" aria-labelledby="gitc-announcement-title" aria-describedby="gitc-announcement-description">
-  <button type="button" class="gitc-dialog-close" aria-label="Close book announcement" data-book-dismiss>&times;</button>
-  <div class="gitc-dialog-layout">
-    <div class="gitc-dialog-art">
-      <img src="/assets/img/gitc-approved-front-cover.webp" width="2048" height="2048" alt="Gold in the Cracks, a Delft-blue and gold hardcover by Dr. Peter Verdin" decoding="async">
-    </div>
-    <div class="gitc-dialog-content">
-      <div class="gitc-dialog-heading">
-        <p class="gitc-dialog-kicker">The release date is set</p>
-        <h2 id="gitc-announcement-title">Gold in the Cracks</h2>
-        <p class="gitc-dialog-date">February 16, 2027</p>
-      </div>
-      <p id="gitc-announcement-description" class="gitc-dialog-intro"><em>Gold in the Cracks</em> is almost here. Preorders aren't live yet, but they're close. Join the free preorder notification list, and I'll email you when preorders open. You'll also receive the foreword by Sonny Von Cleveland.</p>
-      <form id="gitc-preorder-form" class="gitc-preorder-form" method="post" action="/api/preorder">
-        <label class="sr-only" for="gitc-preorder-email">Email address for preorder updates</label>
-        <input type="email" id="gitc-preorder-email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Your email address" required>
-        <div class="gitc-preorder-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
-        <input type="hidden" name="startedAt" value="">
-        <button id="gitc-preorder-submit" class="gitc-preorder-submit" type="submit">Join the preorder list &amp; read the foreword ↗</button>
-        <p class="gitc-preorder-fine">One email when preorders open. Nothing in between. <a href="https://goldinthecracksofficial.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>.</p>
-        <p id="gitc-preorder-status" class="gitc-preorder-status" role="status" aria-live="polite"></p>
-      </form>
-      <div id="gitc-preorder-success" class="gitc-preorder-success" hidden>
-        <h3>You're on the list.</h3>
-        <p>The foreword is opening in a new tab. You can also open it here:</p>
-        <a href="https://goldinthecracksofficial.com/downloads/sonny-von-cleveland-foreword.pdf" target="_blank" rel="noopener noreferrer">Read the foreword ↗</a>
-      </div>
     </div>
   </div>
 </dialog>

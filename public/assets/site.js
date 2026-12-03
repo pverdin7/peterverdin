@@ -6,7 +6,7 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const projects = window.PROJECTS || [];
   const imageNames = new Set(['nnu','book','curriculum','facility','playground','movement']);
-  const imagePath = name => '/assets/img/' + name + (name === 'book' ? '.svg' : '.webp');
+  const imagePath = name => name === 'book' ? '/assets/img/gitc-approved-front-cropped.webp' : '/assets/img/' + name + '.webp';
   // Dedicated case-study links from the résumé use ?case=<project-id>.
   // Unlike #preview-* anchors, this route never targets a public project card.
   const caseFromQuery = () => {
@@ -128,19 +128,22 @@
 
   function featuredBookCard(p) {
     return `<article class="gitc-featured-project" id="preview-${esc(p.id)}" aria-labelledby="gitc-feature-title">
-      <div class="gitc-featured-media"><img src="/assets/img/gitc-approved-front-cover.webp" alt="Gold in the Cracks hardcover with Delft-blue flowers and gold kintsugi seams" width="2048" height="2048" loading="lazy" decoding="async"></div>
+      <div class="gitc-featured-media"><img src="/assets/img/gitc-approved-front-cropped.webp" alt="Gold in the Cracks, the approved Delft-blue and gold hardcover" width="1282" height="1837" loading="lazy" decoding="async"></div>
       <div class="gitc-featured-content">
-        <p class="gitc-featured-overline">FEATURED PROJECT · THE BOOK / THE PLATFORM / THE PUBLISHER</p>
+        <p class="gitc-featured-overline">FEATURED PROJECT · PROJECT ${esc(p.number)} · INDEPENDENT PUBLISHING</p>
         <h3 id="gitc-feature-title">Gold in the Cracks</h3>
-        <p class="gitc-featured-date">Coming February 16, 2027</p>
+        <p class="gitc-featured-date">Releasing February 16, 2027</p>
         <p class="gitc-featured-subtitle">A memoir of silence, performance, and repair.</p>
-        <p class="gitc-featured-summary">A book, an author platform, and a publishing identity developed together. Explore the project, join the free preorder notification list, and read the foreword by Sonny Von Cleveland.</p>
+        <p class="gitc-featured-summary">I wrote a memoir. Then I built the publishing company to bring it into the world. From manuscript to print production and launch, this project brings together creative, strategic, technical, and educational work.</p>
         <div class="gitc-featured-actions">
           <button type="button" class="gitc-featured-open" data-project="${esc(p.id)}">Explore the book &amp; join the preorder list ↗</button>
           <a class="gitc-featured-link" href="https://goldinthecracksofficial.com/" target="_blank" rel="noopener noreferrer">Visit the book website ↗</a>
+        </div>
+        <details class="gitc-featured-details"><summary>Explore eight areas of work <span aria-hidden="true">+</span></summary><div class="gitc-featured-skills"><div><h4>Writing & editorial</h4><p>Approximately 50,000-word memoir; narrative architecture, revision, editorial coordination and source documentation.</p></div><div><h4>Art direction & graphic design</h4><p>Original Delft-blue and gold cover concept, chapter artwork, visual storytelling, typography and promotional assets.</p></div><div><h4>Book design & production</h4><p>Affinity Publisher typesetting, master pages, front and back matter, hardcover and paperback cover files, print specifications and proof preparation.</p></div><div><h4>Publishing & entrepreneurship</h4><p>Founded Exit Door Press, developed its brand identity, managed ISBNs and prepared editions for IngramSpark production and distribution.</p></div><div><h4>Web development & UX</h4><p>Designed and built the dedicated book and publishing websites; responsive layouts, GitHub, Cloudflare, subscriber capture and SEO.</p></div><div><h4>Marketing & communications</h4><p>Prelaunch campaign, media outreach, podcast interviews, speaker one-sheet, video and editorial content.</p></div><div><h4>Instructional design</h4><p>Created companion discussion guides and curated survivor resources to extend the reading experience.</p></div><div><h4>Product & project management</h4><p>Integrated writing, creative direction, technical implementation, vendor requirements and release planning across the full project.</p></div></div></details>
+        <div class="gitc-featured-secondary">
+          <a class="gitc-featured-link" href="https://exitdoorpress.com/" target="_blank" rel="noopener noreferrer">Exit Door Press ↗</a>
           <a class="gitc-featured-link" href="/my-work/?case=author-brand">Full project case study (access code) ↗</a>
         </div>
-        <p class="gitc-featured-note">The project and preorder announcement are public. Other case studies remain access-controlled.</p>
       </div>
     </article>`;
   }
@@ -325,7 +328,7 @@
     const item=workPreviewMap[p.id]||{};
     const name=p.id==='physical-education-program' ? null : (item.image || (imageNames.has(p.visual) ? p.visual : null));
     if(name && (imageNames.has(name) || ['slow-coffee','tso','nnu'].includes(name))) {
-      const url=name==='book'?'/assets/img/gold-in-the-cracks-book-2026.png?v=20261128':'/assets/img/'+name+'.webp';
+      const url=name==='book'?'/assets/img/gitc-approved-front-cropped.webp':'/assets/img/'+name+'.webp';
       return `<div class="case-preview-cover case-cover-${esc(name)}"><img src="${url}" alt="${esc(item.alt || p.title+' project preview')}" loading="lazy"><span class="case-preview-image-caption">${esc(item.caption || p.title)}</span></div>`;
     }
     return `<div class="case-preview-graphic"><span>PROJECT ${esc(p.number)} / ${esc(p.category.toUpperCase())}</span><strong>${esc(p.outcome)}</strong><p>${esc(p.outcomeLabel)}</p><span class="case-preview-graphic-line" aria-hidden="true"></span></div>`;

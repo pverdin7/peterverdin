@@ -204,3 +204,218 @@
 /* Hidden form must not be re-shown by the grid display rule. */
 .gitc-preorder-dialog .gitc-preorder-form[hidden]{display:none}
 .gitc-preorder-dialog:focus{outline:none}
+
+/* Reconciled flagship project: approved cover is cropped only to remove empty
+   transparent margins, preserving every visible pixel of the supplied artwork. */
+#all-projects .gitc-featured-project{grid-column:1/-1}
+#all-projects .gitc-featured-media{
+  min-height:520px;
+  padding:30px 28px;
+  overflow:hidden;
+}
+#all-projects .gitc-featured-media img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:460px;
+  max-height:460px;
+  object-fit:contain;
+  filter:drop-shadow(0 18px 16px rgba(23,32,41,.18));
+}
+#all-projects .gitc-featured-overline{font:700 11px/1.55 'Courier New',monospace;letter-spacing:.095em}
+#all-projects .gitc-featured-actions{display:flex;flex-direction:column;align-items:flex-start;gap:13px;width:100%}
+#all-projects .gitc-featured-open{padding:14px 22px;max-width:100%;min-height:50px}
+#all-projects .gitc-featured-secondary{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:5px}
+#all-projects .gitc-featured-details{
+  width:100%;
+  margin:12px 0 0;
+  border-top:1px solid rgba(246,215,122,.38);
+  padding-top:16px;
+}
+#all-projects .gitc-featured-details summary{
+  cursor:pointer;
+  color:#f6d77a;
+  font:700 12px/1.4 Arial,Helvetica,sans-serif;
+  letter-spacing:.035em;
+  text-underline-offset:4px;
+}
+#all-projects .gitc-featured-details summary>span{margin-left:8px}
+#all-projects .gitc-featured-skills{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px 24px;
+  margin-top:19px;
+}
+#all-projects .gitc-featured-skills>div{
+  padding-top:12px;
+  border-top:1px solid rgba(246,215,122,.25);
+}
+#all-projects .gitc-featured-skills h4{
+  margin:0 0 7px;
+  font:700 13px/1.4 Arial,Helvetica,sans-serif;
+  color:#f6d77a;
+}
+#all-projects .gitc-featured-skills p{
+  margin:0;color:#e6eaf0;
+  font:400 12px/1.6 Arial,Helvetica,sans-serif;
+}
+#all-projects .gitc-featured-details:focus-within{outline-color:#f6d77a}
+
+/* Homepage hero follows Peter's existing intro without replacing it. */
+.story-root .pv-home-book{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,43%) minmax(0,57%);
+  gap:0;
+  width:min(calc(100% - 88px),1320px);
+  max-width:1320px;
+  margin:clamp(30px,4vw,62px) auto clamp(48px,6vw,84px);
+  background:#0b2f5b;
+  color:#fbf7ed;
+  border:1px solid #be9a50;
+  box-shadow:0 24px 60px rgba(13,35,58,.14);
+  overflow:hidden;
+}
+.story-root .pv-home-book-art{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px clamp(20px,3vw,48px);
+  background:radial-gradient(ellipse at 40% 36%,#fffdf7 0%,#ede3d2 94%);
+  border-right:1px solid rgba(184,138,46,.45);
+}
+.story-root .pv-home-book-art img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:clamp(350px,39vw,540px);
+  object-fit:contain;
+  filter:drop-shadow(0 15px 14px rgba(24,29,39,.15));
+}
+.story-root .pv-home-book-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:clamp(34px,5vw,70px);
+}
+.story-root .pv-home-book-kicker{
+  margin:0 0 16px;
+  color:#f6d77a;
+  font:700 11px/1.5 'Courier New',monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.story-root .pv-home-book h2{
+  margin:0 0 16px;
+  color:#fbf7ed;
+  font:500 clamp(3.3rem,5.4vw,6rem)/.95 Georgia,'Times New Roman',serif;
+  letter-spacing:-.065em;
+  text-transform:none;
+}
+.story-root .pv-home-book-deck{
+  margin:0 0 13px;
+  color:#fbf7ed;
+  font:italic 400 clamp(18px,2.2vw,24px)/1.3 Georgia,serif;
+}
+.story-root .pv-home-book-date{
+  margin:0 0 18px;
+  color:#f6d77a;
+  font:700 17px/1.4 Georgia,serif;
+}
+.story-root .pv-home-book-description{
+  max-width:620px;
+  margin:0 0 22px;
+  color:rgba(250,246,234,.9);
+  font:400 15px/1.65 Arial,Helvetica,sans-serif;
+}
+.story-root .pv-home-book-form{display:grid;gap:10px;width:100%;max-width:520px}
+.story-root .pv-home-book-form label{
+  font:700 12px/1.4 Arial,Helvetica,sans-serif;
+  letter-spacing:.04em;color:#f6d77a;
+}
+.story-root .pv-home-book-form input[type=email]{
+  box-sizing:border-box;width:100%;min-width:0;height:51px;padding:0 16px;
+  border:1px solid rgba(227,209,180,.8);border-radius:2px;
+  background:#fffdf8;color:#0b2f5b;
+  font:400 15px/1.4 Arial,Helvetica,sans-serif;
+}
+.story-root .pv-home-book-form button[type=submit]{
+  min-height:52px;
+  width:100%;
+  padding:12px 18px;
+  border:1px solid #f6d77a;
+  background:#f6d77a;color:#0b2f5b;
+  font:700 12px/1.3 Arial,Helvetica,sans-serif;
+  letter-spacing:.045em;
+  cursor:pointer;
+}
+.story-root .pv-home-book-form button:hover{background:#ffedb5}
+.story-root .pv-home-book-form button:disabled{opacity:.65;cursor:wait}
+.story-root .pv-home-book-fine{
+  margin:1px 0 0;
+  font:400 11px/1.5 Arial,Helvetica,sans-serif;
+  color:rgba(250,246,234,.78);
+}
+.story-root .pv-home-book-fine a{color:#f6d77a;text-underline-offset:4px}
+.story-root .pv-home-book-status{
+  margin:0;
+  color:#f6d77a;
+  font:600 12px/1.5 Arial,Helvetica,sans-serif;
+}
+.story-root .pv-home-book-hp{
+  position:absolute!important;
+  left:-10000px!important;
+  width:1px!important;height:1px!important;
+  overflow:hidden!important;
+}
+.story-root .pv-home-book-form[hidden],
+.story-root .pv-home-book-success[hidden]{display:none!important}
+.story-root .pv-home-book-success{width:100%;max-width:520px}
+.story-root .pv-home-book-success h3{
+  margin:0 0 10px;
+  color:#f6d77a;
+  font:500 32px/1.08 Georgia,serif;
+}
+.story-root .pv-home-book-success p{color:#fbf7ed;font:400 15px/1.55 Arial,sans-serif}
+.story-root .pv-home-book-success a{display:inline-block;margin-top:4px;color:#f6d77a;font-weight:700}
+.story-root .pv-home-book-links{
+  display:flex;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:12px 23px;
+  margin-top:18px;
+}
+.story-root .pv-home-book-links a{
+  display:inline-flex;
+  align-items:center;
+  color:#f6d77a;
+  font:700 12px/1.45 Arial,Helvetica,sans-serif;
+  text-underline-offset:4px;
+}
+.story-root .pv-home-book-more{margin-top:21px;width:100%;max-width:600px;border-top:1px solid rgba(246,215,122,.3);padding-top:16px}
+.story-root .pv-home-book-more summary{cursor:pointer;color:#f6d77a;font:700 12px/1.4 Arial,Helvetica,sans-serif}
+.story-root .pv-home-book-more p{margin:13px 0 0;font:400 13px/1.65 Arial,Helvetica,sans-serif;color:#eee6d8}
+.story-root .pv-home-book :is(input,button,a,summary):focus-visible,
+#all-projects .gitc-featured-details summary:focus-visible{outline:3px solid #f6d77a;outline-offset:4px}
+@media(max-width:850px){
+  .story-root .pv-home-book{grid-template-columns:minmax(0,1fr);width:calc(100% - 42px)}
+  .story-root .pv-home-book-art{border-right:0;border-bottom:1px solid rgba(184,138,46,.35);padding:22px}
+  .story-root .pv-home-book-art img{height:310px}
+  .story-root .pv-home-book-copy{padding:34px 28px}
+  #all-projects .gitc-featured-media{min-height:0;padding:24px}
+  #all-projects .gitc-featured-media img{height:310px;max-height:310px}
+}
+@media(max-width:580px){
+  .story-root .pv-home-book{width:calc(100% - 30px);margin-block:25px 48px}
+  .story-root .pv-home-book-art img{height:270px}
+  .story-root .pv-home-book-copy{padding:28px 22px 32px}
+  .story-root .pv-home-book h2{font-size:clamp(2.75rem,11vw,4.3rem)}
+  .story-root .pv-home-book-description{font-size:14px}
+  #all-projects .gitc-featured-media img{height:265px;max-height:265px}
+  #all-projects .gitc-featured-actions{width:100%}
+  #all-projects .gitc-featured-open{width:100%}
+  #all-projects .gitc-featured-skills{grid-template-columns:1fr}
+}

@@ -357,26 +357,50 @@ test('preorder signup never claims success on bot traps, invalid data, or provid
  }finally{f.close();}
 });
 
-test('featured book appears through an isolated public card and mobile signup, without changing private case routes',()=>{
+test('Gold in the Cracks is project 01 and all 16 project IDs and numbers stay unique',()=>{
+ const raw=fs.readFileSync(new URL('../public/assets/projects.js',import.meta.url),'utf8');
+ const projects=JSON.parse(raw.replace(/^window.PROJECTS = /,'').replace(/;\s*$/,''));
+ assert.equal(projects.length,16);
+ assert.equal(projects[0].id,'author-brand');
+ assert.equal(projects[0].number,'01');
+ assert.equal(projects.find(p=>p.id==='strategy-client-solutions').number,'02');
+ assert.equal(new Set(projects.map(p=>p.id)).size,16);
+ assert.equal(new Set(projects.map(p=>p.number)).size,16);
+ assert.equal(projects[0].outcome,'8');
+ assert.ok(projects[0].skills.includes('Typesetting'));
+});
+
+test('featured memoir project and inline homepage signup are available without a portfolio access code',()=>{
  const home=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
  const work=fs.readFileSync(new URL('../public/my-work/index.html',import.meta.url),'utf8');
- const site=fs.readFileSync(new URL('../public/assets/site.js',import.meta.url),'utf8');
- const bookScript=fs.readFileSync(new URL('../public/assets/book-feature.js',import.meta.url),'utf8');
- const featureCss=fs.readFileSync(new URL('../public/assets/book-feature.css',import.meta.url),'utf8');
- const cover=fs.readFileSync(new URL('../public/assets/img/gitc-approved-front-cover.webp',import.meta.url));
+ const source=fs.readFileSync(new URL('../public/assets/site.js',import.meta.url),'utf8');
+ const popup=fs.readFileSync(new URL('../public/assets/book-release.js',import.meta.url),'utf8');
+ const styles=fs.readFileSync(new URL('../public/assets/book-feature.css',import.meta.url),'utf8');
+ const popupStyles=fs.readFileSync(new URL('../public/assets/book-release.css',import.meta.url),'utf8');
+ const cover=fs.readFileSync(new URL('../public/assets/img/gitc-approved-front-cropped.webp',import.meta.url));
  assert.equal(cover.subarray(0,4).toString(),'RIFF');
- for(const html of [home,work]){
-  assert.match(html,/id="gitc-preorder-dialog"/);
-  assert.match(html,/action="\/api\/preorder"/);
-  assert.match(html,/book-feature\.js\?v=20261203-1/);
-  assert.match(html,/book-feature\.css\?v=20261203-1/);
- }
- assert.match(site,/function featuredBookCard\(p\)/);
- assert.match(site,/if \(p\.id === 'author-brand'\) return featuredBookCard\(p\)/);
- assert.match(site,/!directCaseId/);
- assert.match(bookScript,/FOREWORD_URL = 'https:\/\/goldinthecracksofficial\.com\/downloads\/sonny-von-cleveland-foreword\.pdf'/);
- assert.match(bookScript,/window\.open\('about:blank', '_blank'\)/);
- assert.match(bookScript,/result\.ok !== true/);
- assert.match(featureCss,/@media\(max-width:620px\)/);
- assert.match(featureCss,/\.gitc-preorder-form\[hidden\]\{display:none\}/);
+ assert.match(home,/id="featured-book"/);
+ assert.match(home,/id="pv-home-book-form"[^>]*data-pv-book-signup/);
+ assert.match(home,/action="\/api\/preorder"/);
+ assert.match(home,/id="pv-home-book-success"/);
+ assert.match(work,/book-release\.js\?v=20261203-reconciled1/);
+ assert.match(home,/book-release\.js\?v=20261203-reconciled1/);
+ assert.match(source,/function featuredBookCard\(p\)/);
+ assert.match(source,/FEATURED PROJECT · PROJECT/);
+ assert.match(source,/if\(id==='author-brand'&&!directCaseId\)/);
+ assert.match(source,/\?case=author-brand/);
+ assert.match(source,/gitc-approved-front-cropped\.webp/);
+ assert.match(styles,/\.pv-home-book-form/);
+ assert.match(popupStyles,/#pv-book-release/);
+ assert.match(popup,/MY DEBUT MEMOIR · EXIT DOOR PRESS/);
+ assert.match(popup,/setTimeout\(\(\) => \{timerElapsed = true; maybeOpen\(\);\}, 5000\)/);
+ assert.match(popup,/addEventListener\('click', onFirstClick, true\)/);
+ assert.match(popup,/TWO_WEEKS = 14 \* 24 \* 60 \* 60 \* 1000/);
+ assert.match(popup,/Date\.parse\('2027-02-16T00:00:00-07:00'\)/);
+ assert.match(popup,/!subscribed\(\)/);
+ assert.match(popup,/window\.open\('about:blank', '_blank'\)/);
+ assert.match(popup,/if \(!response\.ok \|\| result\.ok !== true\)/);
+ assert.match(popup,/forewordTab\.location\.replace\(FOREWORD\)/);
+ assert.doesNotMatch(home,/id="gitc-preorder-dialog"/);
+ assert.doesNotMatch(work,/id="gitc-preorder-dialog"/);
 });
