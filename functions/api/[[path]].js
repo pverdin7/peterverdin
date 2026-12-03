@@ -193,6 +193,31 @@ export async function onRequest(context){
       const status=accessStatus(env);
       return json({ready:status.passwordReady,passwordReady:status.passwordReady,requestsReady:status.requestsReady,ownerReady:status.ownerReady,passwordEnabled:status.passwordEnabled,viewerVersion:'3.6',turnstileSiteKey:env.TURNSTILE_SITE_KEY||null,missing:status.missing});
     }
+    // Public preorder signup: forward only email and existing anti-bot fields
+    // to the book site's EmailOctopus integration. No provider credentials.
+    if(path==='book-preorder'){
+      if(req.method!=='POST')throw new HttpError(405,'Method not allowed.');
+      checkOrigin(req);
+      const data=await readJSON(req);
+      if(data.website||typeof data.startedAt!=='number'||!Number.isFinite(data.startedAt)||Date.now()-data.startedAt<1200)
+        throw new HttpError(400,'Please try again in a moment.');
+      const mail=email(data.email);
+      if(!env.DB?.prepare||typeof env.RATE_LIMIT_SALT!=='string'||env.RATE_LIMIT_SALT.length<32)
+        throw new HttpError(503,'The signup service is temporarily unavailable. Please visit the book website.');
+      const ip=req.headers.get('CF-Connecting-IP')||'unknown';
+      await limit(env,'book-preorder-ip',ip,12);
+      await limit(env,'book-preorder-email',mail,4);
+      try{
+        const upstream=await fetch('https://goldinthecracksofficial.com/api/subscribe',{
+          method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({email:mail,website:'',startedAt:data.startedAt}),
+          redirect:'error',signal:AbortSignal.timeout(12000)
+        });
+        const result=await upstream.json().catch(()=>null);
+        if(!upstream.ok||!result||typeof result.message!=='string')throw new Error('Signup not confirmed');
+        return json({ok:true,message:'Your preorder signup was accepted.'});
+      }catch(_){throw new HttpError(502,'The preorder signup is temporarily unavailable. Please try again or visit the book website.');}
+    }
     const requirement=path==='password-login'?'password':path==='admin/login'?'owner':(path==='request-access'||path==='login')?'requests':'storage';
     ensureReady(env,requirement);
     const isGet=req.method==='GET'||req.method==='HEAD';
