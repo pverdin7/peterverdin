@@ -6,7 +6,7 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const projects = window.PROJECTS || [];
   const imageNames = new Set(['nnu','book','curriculum','facility','playground','movement']);
-  const imagePath = name => name === 'book' ? '/assets/img/gitc-approved-front-cropped.webp' : '/assets/img/' + name + '.webp';
+  const imagePath = name => name === 'book' ? '/assets/img/gitc-cover-front-488.webp' : '/assets/img/' + name + '.webp';
   // Dedicated case-study links from the résumé use ?case=<project-id>.
   // Unlike #preview-* anchors, this route never targets a public project card.
   const caseFromQuery = () => {
@@ -40,7 +40,7 @@
      descriptions of materials, never the protected files themselves. */
   const workPreviewMap = {
     'strategy-client-solutions': {image:'slow-coffee', alt:'Slow by Slow market intelligence presentation cover', caption:'SLOW BY SLOW / MARKET INTELLIGENCE', materials:['Audience research','Proposal pitches','Campaign concept']},
-    'author-brand': {image:'book', alt:'Gold in the Cracks book rendering', caption:'GOLD IN THE CRACKS / EXIT DOOR PRESS', materials:['Book & publishing identities','Website, logo & speaker materials']},
+    'author-brand': {image:'book', alt:'Front cover of Gold in the Cracks', caption:'GOLD IN THE CRACKS / EXIT DOOR PRESS', materials:['Book & publishing identities','Website, logo & speaker materials']},
     'portfolio-website': {materials:['Creative direction & UX','AI-assisted development & QA','Cloudflare & GitHub deployment'], kind:'LIVE DIGITAL PRODUCT'},
     'district-onboarding': {materials:['K–6 onboarding lesson','8–12 onboarding lesson'], kind:'SLIDE DECKS'},
     'mtss-data-dives': {materials:['Guided district data dive','Introduction video'], kind:'GUIDED DATA REVIEW'},
@@ -128,7 +128,16 @@
 
   function featuredBookCard(p) {
     return `<article class="gitc-featured-project" id="preview-${esc(p.id)}" aria-labelledby="gitc-feature-title">
-      <div class="gitc-featured-media"><img src="/assets/img/gitc-approved-front-cropped.webp" alt="Gold in the Cracks, the approved Delft-blue and gold hardcover" width="1282" height="1837" loading="lazy" decoding="async"></div>
+      <div class="gitc-featured-media">
+        <a class="pv-cover-link" data-pv-cover href="/assets/img/gitc-cover-spread-2476.webp" aria-haspopup="dialog" aria-label="View the full cover of Gold in the Cracks">
+          <picture>
+            <source media="(min-width: 1100px), (min-width: 540px) and (max-width: 850px)" srcset="/assets/img/gitc-cover-spread-960.webp" width="960" height="712">
+            <img src="/assets/img/gitc-cover-front-488.webp" srcset="/assets/img/gitc-cover-front-488.webp 488w, /assets/img/gitc-cover-front-976.webp 976w" sizes="(max-width: 539px) 178px, 290px"
+                 alt="Gold in the Cracks cover artwork by Peter Verdin" width="488" height="765" loading="lazy" decoding="async">
+          </picture>
+          <span>View the full cover</span>
+        </a>
+      </div>
       <div class="gitc-featured-content">
         <p class="gitc-featured-overline">FEATURED PROJECT · PROJECT ${esc(p.number)} · INDEPENDENT PUBLISHING</p>
         <h3 id="gitc-feature-title">Gold in the Cracks</h3>
@@ -190,6 +199,24 @@
     el.showModal();document.body.classList.add('modal-open');
   }
   function closeDialogs(){ $$('dialog[open]').forEach(d=>d.close());document.body.classList.remove('modal-open'); }
+  function viewBookCover() {
+    let viewer = $('#pv-cover-viewer');
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.id = 'pv-cover-viewer';
+      viewer.setAttribute('aria-label', 'Full cover of Gold in the Cracks');
+      viewer.innerHTML = `<div>
+        <a href="/assets/img/gitc-cover-spread-2476.webp" target="_blank" rel="noopener noreferrer">Open full size</a>
+        <button type="button" data-close aria-label="Close full cover" autofocus>×</button>
+      </div>
+      <a href="/assets/img/gitc-cover-spread-2476.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the cover at full resolution">
+        <img src="/assets/img/gitc-cover-spread-2476.webp" width="2476" height="1836" alt="Back cover, spine and front cover of Gold in the Cracks">
+      </a>`;
+      viewer.addEventListener('close', () => document.body.classList.remove('modal-open'));
+      document.body.append(viewer);
+    }
+    openDialog('#pv-cover-viewer');
+  }
   async function projectDialog(id) {
     const p=projects.find(x=>x.id===id);if(!p)return;
     activeProject=id;
@@ -328,7 +355,7 @@
     const item=workPreviewMap[p.id]||{};
     const name=p.id==='physical-education-program' ? null : (item.image || (imageNames.has(p.visual) ? p.visual : null));
     if(name && (imageNames.has(name) || ['slow-coffee','tso','nnu'].includes(name))) {
-      const url=name==='book'?'/assets/img/gitc-approved-front-cropped.webp':'/assets/img/'+name+'.webp';
+      const url=imagePath(name);
       return `<div class="case-preview-cover case-cover-${esc(name)}"><img src="${url}" alt="${esc(item.alt || p.title+' project preview')}" loading="lazy"><span class="case-preview-image-caption">${esc(item.caption || p.title)}</span></div>`;
     }
     return `<div class="case-preview-graphic"><span>PROJECT ${esc(p.number)} / ${esc(p.category.toUpperCase())}</span><strong>${esc(p.outcome)}</strong><p>${esc(p.outcomeLabel)}</p><span class="case-preview-graphic-line" aria-hidden="true"></span></div>`;
@@ -582,6 +609,12 @@
   }
   document.addEventListener('click',async e=>{
     const target=e.target.closest('button,a,dialog');if(!target)return;
+    if(target.hasAttribute('data-pv-cover')) {
+      if(e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement?.prototype.showModal) return;
+      e.preventDefault();
+      viewBookCover();
+      return;
+    }
     if(target.hasAttribute('data-learning-step')){selectLearningStep(target);return;}
     // A mailto link may do nothing on desktop; show the address and a copy option first.
     if(target.matches('a[href^="mailto:"]:not([data-pv-mailto-direct])')

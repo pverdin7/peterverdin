@@ -46,7 +46,7 @@
     dialog.setAttribute('aria-describedby','pv-book-description');
     dialog.innerHTML =
       '<button type="button" class="pv-br-close" aria-label="Dismiss book announcement" data-pv-book-dismiss>×</button>' +
-      '<div class="pv-br-layout"><div class="pv-br-art"><img src="/assets/img/gitc-approved-front-cropped.webp" alt="Gold in the Cracks, Delft-blue and gold hardcover artwork" width="1282" height="1837" decoding="async"></div>' +
+      '<div class="pv-br-layout"><div class="pv-br-art"><img src="/assets/img/gitc-cover-front-488.webp" srcset="/assets/img/gitc-cover-front-488.webp 488w, /assets/img/gitc-cover-front-976.webp 976w" sizes="(max-width: 650px) 106px, 338px" alt="Front cover of Gold in the Cracks with Delft-blue flowers and gold seams" width="488" height="765" decoding="async"></div>' +
       '<div class="pv-br-copy"><div class="pv-br-initial"><p class="pv-br-kicker">MY DEBUT MEMOIR · EXIT DOOR PRESS</p>' +
       '<h2 id="pv-book-title">Gold in the Cracks</h2>' +
       '<p class="pv-br-subtitle">A memoir of silence, performance, and repair.</p>' +
@@ -215,7 +215,7 @@
       if (!eligibleToInterrupt() || dialog.open) return;
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       // Don't interrupt someone entering their email or working inside another dialog.
-      if (e.target.closest('[data-pv-book-signup], input, textarea, select, dialog[open], .skip, .sr-only')) return;
+      if (e.target.closest('[data-pv-cover], [data-pv-book-signup], input, textarea, select, dialog[open], .skip, .sr-only')) return;
       if (open(false)) {
         // This is the requested first-interaction announcement. Allow the visitor
         // to dismiss it, then activate the original navigation or project action.

@@ -377,19 +377,19 @@ test('featured memoir project and inline homepage signup are available without a
  const popup=fs.readFileSync(new URL('../public/assets/book-release.js',import.meta.url),'utf8');
  const styles=fs.readFileSync(new URL('../public/assets/book-feature.css',import.meta.url),'utf8');
  const popupStyles=fs.readFileSync(new URL('../public/assets/book-release.css',import.meta.url),'utf8');
- const cover=fs.readFileSync(new URL('../public/assets/img/gitc-approved-front-cropped.webp',import.meta.url));
+ const cover=fs.readFileSync(new URL('../public/assets/img/gitc-cover-front-488.webp',import.meta.url));
  assert.equal(cover.subarray(0,4).toString(),'RIFF');
  assert.match(home,/id="featured-book"/);
  assert.match(home,/id="pv-home-book-form"[^>]*data-pv-book-signup/);
  assert.match(home,/action="\/api\/preorder"/);
  assert.match(home,/id="pv-home-book-success"/);
- assert.match(work,/book-release\.js\?v=20261203-reconciled1/);
- assert.match(home,/book-release\.js\?v=20261203-reconciled1/);
+ assert.match(work,/book-release\.js\?v=20261213-covers/);
+ assert.match(home,/book-release\.js\?v=20261213-covers/);
  assert.match(source,/function featuredBookCard\(p\)/);
  assert.match(source,/FEATURED PROJECT · PROJECT/);
  assert.match(source,/if\(id==='author-brand'&&!directCaseId\)/);
  assert.match(source,/\?case=author-brand/);
- assert.match(source,/gitc-approved-front-cropped\.webp/);
+ assert.match(source,/gitc-cover-front-488\.webp/);
  assert.match(styles,/\.pv-home-book-form/);
  assert.match(popupStyles,/#pv-book-release/);
  assert.match(popup,/MY DEBUT MEMOIR · EXIT DOOR PRESS/);
@@ -403,4 +403,23 @@ test('featured memoir project and inline homepage signup are available without a
  assert.match(popup,/forewordTab\.location\.replace\(FOREWORD\)/);
  assert.doesNotMatch(home,/id="gitc-preorder-dialog"/);
  assert.doesNotMatch(work,/id="gitc-preorder-dialog"/);
+});
+
+
+test('book features use the flat cover, a wide spread and a full-size viewer',()=>{
+ const read=path=>fs.readFileSync(new URL('../public/'+path,import.meta.url),'utf8');
+ for(const name of ['front-488','front-976','spread-960','spread-2476']){
+  const data=fs.readFileSync(new URL('../public/assets/img/gitc-cover-'+name+'.webp',import.meta.url));
+  assert.equal(data.subarray(8,12).toString(),'WEBP');
+ }
+ for(const page of ['index.html','assets/site.js']){
+  const source=read(page);
+  assert.match(source,/data-pv-cover href="\/assets\/img\/gitc-cover-spread-2476\.webp"/);
+  assert.match(source,/<source media="[^"]+" srcset="\/assets\/img\/gitc-cover-spread-960\.webp"/);
+ }
+ for(const page of ['index.html','my-work/index.html','resume/index.html','assets/site.js','assets/book-release.js']){
+  const source=read(page);
+  assert.match(source,/gitc-cover-front-488\.webp/);
+  assert.doesNotMatch(source,/gitc-approved-front|gold-in-the-cracks-book-2026|book rendering/);
+ }
 });

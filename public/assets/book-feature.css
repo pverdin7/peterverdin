@@ -21,10 +21,6 @@
   background:radial-gradient(ellipse at center, #fdf9f1, #eee5d5 84%);
   border-right:1px solid rgba(184,138,46,.42);
 }
-.gitc-featured-media img{
-  display:block;width:min(100%,330px);height:380px;object-fit:contain;
-  filter:drop-shadow(0 16px 16px rgba(40,34,22,.18));
-}
 .gitc-featured-content{
   display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
   gap:16px;min-width:0;padding:clamp(28px,4.8vw,65px);
@@ -159,11 +155,9 @@
 @media(max-width:850px){
   #all-projects .gitc-featured-project{grid-template-columns:minmax(0,1fr)}
   .gitc-featured-media{min-height:0;padding:25px}
-  .gitc-featured-media img{height:260px}
   .gitc-featured-content{padding:31px}
 }
 @media(max-width:620px){
-  .gitc-featured-media img{height:235px}
   .gitc-featured-content{gap:13px;padding:26px 22px 29px}
   .gitc-featured-project h3{font-size:clamp(3rem,13vw,4.2rem)}
   .gitc-featured-actions{align-items:stretch;width:100%;flex-direction:column}
@@ -205,22 +199,12 @@
 .gitc-preorder-dialog .gitc-preorder-form[hidden]{display:none}
 .gitc-preorder-dialog:focus{outline:none}
 
-/* Reconciled flagship project: approved cover is cropped only to remove empty
-   transparent margins, preserving every visible pixel of the supplied artwork. */
+/* Featured publishing project */
 #all-projects .gitc-featured-project{grid-column:1/-1}
 #all-projects .gitc-featured-media{
   min-height:520px;
   padding:30px 28px;
   overflow:hidden;
-}
-#all-projects .gitc-featured-media img{
-  display:block;
-  width:auto;
-  max-width:100%;
-  height:460px;
-  max-height:460px;
-  object-fit:contain;
-  filter:drop-shadow(0 18px 16px rgba(23,32,41,.18));
 }
 #all-projects .gitc-featured-overline{font:700 11px/1.55 'Courier New',monospace;letter-spacing:.095em}
 #all-projects .gitc-featured-actions{display:flex;flex-direction:column;align-items:flex-start;gap:13px;width:100%}
@@ -261,6 +245,63 @@
 }
 #all-projects .gitc-featured-details:focus-within{outline-color:#f6d77a}
 
+.story-root .story-stage-book { top: 24px; max-height: calc(100% - 188px); }
+
+/* Keep the artwork at its original proportions with the link outside it. */
+.pv-cover-link {
+  display: block;
+  width: min(100%, 290px);
+  color: #0b2f5b;
+  font: italic 18px/1.35 Georgia, serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.pv-cover-link picture, .pv-cover-link img { display: block; width: 100%; height: auto; }
+.pv-cover-link img { box-shadow: 0 10px 26px rgba(11,47,91,.12), 0 1px 4px rgba(11,47,91,.1); }
+.pv-cover-link span { display: block; margin-top: 18px; }
+.pv-cover-link:hover span, .pv-cover-link:focus-visible span { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 1100px), (min-width: 540px) and (max-width: 850px) {
+  .pv-cover-link { width: min(100%, 540px); }
+}
+@media (max-width: 539px) {
+  .pv-cover-link { width: min(100%, 178px); font-size: 16px; }
+  .pv-cover-link span { margin-top: 13px; }
+}
+#pv-cover-viewer {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fbf7ed;
+}
+#pv-cover-viewer::backdrop { background: rgba(8,18,31,.93); }
+#pv-cover-viewer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font: 600 14px/1.4 Arial, sans-serif;
+}
+#pv-cover-viewer > div a { text-decoration: underline; text-underline-offset: 3px; padding: 10px 4px; }
+#pv-cover-viewer button {
+  width: 44px; height: 44px; padding: 0; border: 0;
+  background: transparent; color: inherit; cursor: pointer;
+  font: 300 32px/1 Arial, sans-serif;
+}
+#pv-cover-viewer > a { display: block; cursor: zoom-in; }
+#pv-cover-viewer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(96vw,1600px);
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+}
+#pv-cover-viewer :focus-visible { outline: 2px solid #f6d77a; outline-offset: -2px; }
+
 /* Homepage hero follows Peter's existing intro without replacing it. */
 .story-root .pv-home-book{
   position:relative;
@@ -281,17 +322,9 @@
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:30px clamp(20px,3vw,48px);
+  padding:30px clamp(18px,2vw,30px);
   background:radial-gradient(ellipse at 40% 36%,#fffdf7 0%,#ede3d2 94%);
   border-right:1px solid rgba(184,138,46,.45);
-}
-.story-root .pv-home-book-art img{
-  display:block;
-  width:auto;
-  max-width:100%;
-  height:clamp(350px,39vw,540px);
-  object-fit:contain;
-  filter:drop-shadow(0 15px 14px rgba(24,29,39,.15));
 }
 .story-root .pv-home-book-copy{
   min-width:0;
@@ -403,19 +436,20 @@
 @media(max-width:850px){
   .story-root .pv-home-book{grid-template-columns:minmax(0,1fr);width:calc(100% - 42px)}
   .story-root .pv-home-book-art{border-right:0;border-bottom:1px solid rgba(184,138,46,.35);padding:22px}
-  .story-root .pv-home-book-art img{height:310px}
   .story-root .pv-home-book-copy{padding:34px 28px}
   #all-projects .gitc-featured-media{min-height:0;padding:24px}
-  #all-projects .gitc-featured-media img{height:310px;max-height:310px}
 }
 @media(max-width:580px){
   .story-root .pv-home-book{width:calc(100% - 30px);margin-block:25px 48px}
-  .story-root .pv-home-book-art img{height:270px}
   .story-root .pv-home-book-copy{padding:28px 22px 32px}
   .story-root .pv-home-book h2{font-size:clamp(2.75rem,11vw,4.3rem)}
   .story-root .pv-home-book-description{font-size:14px}
-  #all-projects .gitc-featured-media img{height:265px;max-height:265px}
   #all-projects .gitc-featured-actions{width:100%}
   #all-projects .gitc-featured-open{width:100%}
   #all-projects .gitc-featured-skills{grid-template-columns:1fr}
+}
+
+/* Leave room to see and open Project 01 on phones held sideways. */
+@media (max-height: 600px) {
+  .experience-page .filter-bar { position: static; top: auto; }
 }

@@ -86,3 +86,7 @@
   #pv-book-release .pv-br-art img{height:108px;max-height:108px}
   #pv-book-release .pv-br-copy{padding:20px 22px}
 }
+@media(min-width:651px) and (max-height:600px){
+  #pv-book-release .pv-br-art{align-items:flex-start}
+  #pv-book-release .pv-br-art img{position:sticky;top:29px;max-height:calc(100dvh - 90px)}
+}
